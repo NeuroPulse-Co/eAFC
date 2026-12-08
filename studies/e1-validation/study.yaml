@@ -1,0 +1,47 @@
+# Study record. Field reference: NeuroPulse-Co/.github/standards/RECORDS.md
+# Write in full sentences and spell out abbreviations (see STYLE.md).
+id: e1-validation
+title: "Is effective AFC a trustworthy map of a network?"
+workstream: W6
+status: planned            # planned | running | closed-positive | closed-negative | closed-inconclusive | abandoned
+owner: [Dewmina Wijekoon]
+started: 2026-12-08
+summary: >-
+  Before we let our own connectivity measure, effective artificial functional connectivity (eAFC), decide anything,
+  we test it the way neuroscience tests a brain connectivity map: does it predict held-out activity, does it give
+  the same answer on different images, and does it predict which pairs of filters can cover for each other when
+  we remove them?
+question: >-
+  Do the within-layer edges of effective artificial functional connectivity (eAFC) describe a trained network well
+  enough to trust: do they predict held-out activity, are they reliable, and do they predict the damage done by
+  removing pairs of filters?
+hypothesis: >-
+  Filters that carry the same information can stand in for each other. If eAFC's within-layer edges capture that
+  shared information, then pairs with strong positive edges should show positive lesion interactions: removing
+  both costs more than the two single removals added up, once the next layer is allowed to re-weight its inputs.
+  Partial correlation should also predict held-out activity better than plain Pearson correlation, as it does for
+  brain data (Cole et al. 2016), because it removes drive shared by many filters.
+success_criterion: >-
+  Networks: the three clean-protocol Conv2Net networks from AFC-Prune S1 (seeds 42, 43, 44), using the 5,000
+  validation images only. Selection: of the two eAFC candidate edges (partial correlation of pooled activations,
+  and correlation of whole spatial maps), the one with the higher lesion agreement on seed 42 is chosen; seeds 43
+  and 44 confirm it. (A) Activity flow: on every network and both conv layers, partial-correlation activity flow
+  predicts held-out activations better than Pearson activity flow (mean held-out correlation, fit on one half of
+  the images and tested on the other, both directions averaged). (R) Reliability: the chosen edge's split-half
+  reliability (even- versus odd-indexed images) is at least 0.8 on every network and both layers. (B) Lesions:
+  on seeds 43 and 44, the Spearman correlation between the chosen edge and the pair interactions
+  I_ij = Δ(i,j) − Δ(i) − Δ(j) of conv1 filters, where Δ is the increase in validation cross-entropy after removal
+  with least-squares compensation of conv2, is at least 0.3 and higher than both Pearson FC's and kernel cosine
+  similarity's. GO if A, R and B all hold; then study e2 (capacity pilot) starts. Otherwise eAFC stays an analysis
+  tool and the continual learning work uses Taylor importance with adaptive capacity. Exploratory only, never part
+  of the verdict: lesions without compensation (conv1 and conv2), within- versus across-module interactions, the
+  untrained-network null, and the exact between-layer contribution maps.
+criterion: pre_registered  # pre_registered if written before results exist, otherwise post_hoc
+code: [eafc/edges.py, eafc/lesion.py, eafc/validate.py, experiments/e1_validate.py, experiments/e1_analyse.py,
+       experiments/run_e1.sh]
+# Filled when the study closes:
+# closed: YYYY-MM-DD
+# verdict: >-
+#   What we concluded, in two or three sentences.
+# key_results:
+#   - {label: "...", value: 0.0, unit: "...", split: val, n_seeds: 3}

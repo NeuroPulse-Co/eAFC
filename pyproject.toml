@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "eafc"
+version = "0.1.0"
+description = "Effective artificial functional connectivity: a lesion-validated connectivity map over a network's hidden units"
+requires-python = ">=3.10"
+# torch / torchvision: install the wheel matching the GPU driver first.
+# afcprune supplies models, data splits, the test-access guard, surgery and recovery.
+# Local development: pip install -e ../AFC-Prune. Pin a commit for recorded runs, for example
+#   afcprune @ git+https://github.com/NeuroPulse-Co/AFC-Prune@<commit>
+dependencies = ["afcprune", "numpy", "scipy", "scikit-learn", "networkx>=3"]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[tool.setuptools]
+packages = ["eafc"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
