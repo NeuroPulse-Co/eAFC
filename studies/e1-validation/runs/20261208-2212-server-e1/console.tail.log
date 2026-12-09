@@ -1,0 +1,141 @@
+== clean_s42  2026-12-08 22:12:34
+Files already downloaded and verified
+Files already downloaded and verified
+[clean_s42      6s] edges done
+[clean_s42      6s] reliability + activity flow done
+[clean_s42     10s]   conv1 fixed: pair 0/496
+[clean_s42     18s]   conv1 fixed: pair 100/496
+[clean_s42     25s]   conv1 fixed: pair 200/496
+[clean_s42     32s]   conv1 fixed: pair 300/496
+[clean_s42     40s]   conv1 fixed: pair 400/496
+[clean_s42     56s]   conv1 compensated: pair 0/496
+[clean_s42     81s]   conv1 compensated: pair 100/496
+[clean_s42    106s]   conv1 compensated: pair 200/496
+[clean_s42    131s]   conv1 compensated: pair 300/496
+[clean_s42    156s]   conv1 compensated: pair 400/496
+[clean_s42    180s] lesions done
+[clean_s42    181s] null done
+[clean_s42    181s] wrote /home/yutharsan/eafc_outputs/e1/clean_s42/results.csv (57 rows)
+== clean_s43  2026-12-08 22:15:42
+Files already downloaded and verified
+Files already downloaded and verified
+[clean_s43      3s] edges done
+[clean_s43      3s] reliability + activity flow done
+[clean_s43      7s]   conv1 fixed: pair 0/496
+[clean_s43     14s]   conv1 fixed: pair 100/496
+[clean_s43     22s]   conv1 fixed: pair 200/496
+[clean_s43     29s]   conv1 fixed: pair 300/496
+[clean_s43     37s]   conv1 fixed: pair 400/496
+[clean_s43     52s]   conv1 compensated: pair 0/496
+[clean_s43     78s]   conv1 compensated: pair 100/496
+[clean_s43    103s]   conv1 compensated: pair 200/496
+[clean_s43    128s]   conv1 compensated: pair 300/496
+[clean_s43    154s]   conv1 compensated: pair 400/496
+[clean_s43    178s] lesions done
+[clean_s43    178s] null done
+[clean_s43    178s] wrote /home/yutharsan/eafc_outputs/e1/clean_s43/results.csv (57 rows)
+== clean_s44  2026-12-08 22:18:43
+Files already downloaded and verified
+Files already downloaded and verified
+[clean_s44      3s] edges done
+[clean_s44      3s] reliability + activity flow done
+[clean_s44      7s]   conv1 fixed: pair 0/496
+[clean_s44     14s]   conv1 fixed: pair 100/496
+[clean_s44     22s]   conv1 fixed: pair 200/496
+[clean_s44     29s]   conv1 fixed: pair 300/496
+[clean_s44     37s]   conv1 fixed: pair 400/496
+[clean_s44     53s]   conv1 compensated: pair 0/496
+[clean_s44     78s]   conv1 compensated: pair 100/496
+[clean_s44    103s]   conv1 compensated: pair 200/496
+[clean_s44    129s]   conv1 compensated: pair 300/496
+[clean_s44    154s]   conv1 compensated: pair 400/496
+[clean_s44    178s] lesions done
+[clean_s44    179s] null done
+[clean_s44    179s] wrote /home/yutharsan/eafc_outputs/e1/clean_s44/results.csv (57 rows)
+{
+ "select_network": "clean_s42",
+ "confirm_networks": [
+  "clean_s43",
+  "clean_s44"
+ ],
+ "chosen_edge": "partial",
+ "selection_agreement": {
+  "partial": 0.18164667378661017,
+  "map_corr": 0.07624446581738721
+ },
+ "A_activity_flow": {
+  "passed": true,
+  "values": {
+   "clean_s42": {
+    "conv1": {
+     "partial": 0.9811570692651204,
+     "pearson": 0.845018202145899
+    },
+    "conv2": {
+     "partial": 0.9543868344596981,
+     "pearson": 0.7730968350347704
+    }
+   },
+   "clean_s43": {
+    "conv1": {
+     "partial": 0.9809010241718271,
+     "pearson": 0.8399401720510451
+    },
+    "conv2": {
+     "partial": 0.9392218319578103,
+     "pearson": 0.7600927566774238
+    }
+   },
+   "clean_s44": {
+    "conv1": {
+     "partial": 0.9845033670039502,
+     "pearson": 0.8592621359615362
+    },
+    "conv2": {
+     "partial": 0.9572487536410861,
+     "pearson": 0.7984758465010079
+    }
+   }
+  }
+ },
+ "R_reliability": {
+  "passed": true,
+  "threshold": 0.8,
+  "values": {
+   "clean_s42": {
+    "conv1": 0.991260059178018,
+    "conv2": 0.970848787179556
+   },
+   "clean_s43": {
+    "conv1": 0.9900934391812075,
+    "conv2": 0.9721756809743624
+   },
+   "clean_s44": {
+    "conv1": 0.9864802994602495,
+    "conv2": 0.9710289825735868
+   }
+  }
+ },
+ "B_lesions": {
+  "passed": false,
+  "threshold": 0.3,
+  "values": {
+   "clean_s42": {
+    "chosen": 0.18164667378661017,
+    "pearson": 0.18864211662939512,
+    "kernel": 0.019397224008764216
+   },
+   "clean_s43": {
+    "chosen": 0.056988657261260615,
+    "pearson": 0.18236673216227964,
+    "kernel": -0.012921714057561397
+   },
+   "clean_s44": {
+    "chosen": 0.13547905222144205,
+    "pearson": 0.15979749464529108,
+    "kernel": -0.007101651944905012
+   }
+  }
+ },
+ "go": false
+}

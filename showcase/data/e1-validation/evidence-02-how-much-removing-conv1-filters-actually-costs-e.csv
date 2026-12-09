@@ -1,0 +1,7 @@
+network,mode,single_median,pair_median,I_median,I_mean_top10_pearson,I_mean_all,pairs_r_over_0_5
+seed 42,fixed,0.1468,0.3424,0.01137,0.02025,0.02909,140
+seed 42,compensated,0.0031,0.0071,0.00019,0.00192,0.00045,140
+seed 43,fixed,0.0896,0.3145,0.00657,-0.00945,0.02347,133
+seed 43,compensated,0.0044,0.0101,0.00036,0.00091,0.00059,133
+seed 44,fixed,0.1293,0.3191,0.00675,0.05182,0.02255,151
+seed 44,compensated,0.0027,0.006,0.00018,0.00087,0.00032,151

@@ -1,0 +1,42 @@
+# Study record. Field reference: NeuroPulse-Co/.github/standards/RECORDS.md
+# Write in full sentences and spell out abbreviations (see STYLE.md).
+id: e1b-deeper-network
+title: "Does connectivity predict redundancy in a deeper network?"
+workstream: W6
+status: planned            # planned | running | closed-positive | closed-negative | closed-inconclusive | abandoned
+owner: [Dewmina Wijekoon]
+started: 2026-12-08
+summary: >-
+  Our first test of effective AFC (study e1-validation) failed on a small two-layer network, where the first layer
+  was so redundant that removing filters cost almost nothing. We repeat the decisive lesion test on the deeper layers
+  of a six-layer network, where filters are more specialised, before we give up on connectivity as a guide for what
+  a network can lose.
+question: >-
+  In the middle and deep layers of Conv6Net, does any within-layer connectivity edge predict which pairs of filters
+  can cover for each other when removed, better than the filters' weights or their individual importance do?
+hypothesis: >-
+  Deeper filters are more specialised than first-layer filters, so removing them costs more and pair interactions
+  are larger. If co-activation captures shared information, pairs with strong edges should show positive
+  interactions (removing both costs more than the two single removals added up) once the next layer may re-weight
+  its inputs. The edge that combines co-activation with a shared downstream effect (co-drive) should do best,
+  because two filters can only stand in for each other if they also drive the next layer the same way.
+success_criterion: >-
+  This is a new study, written after e1-validation's result and before any Conv6Net lesion or edge result exists.
+  Networks: three Conv6Net networks trained with the clean protocol (seeds 42, 43, 44; the same recipe as the
+  Conv2Net networks), using the 5,000 validation images only. Layers: conv3, conv4 and conv5 (64, 64 and 128
+  filters). Ground truth: every single and pair removal in each layer, with the next conv layer (only that one) refit
+  by least squares; the interaction is I_ij = Δ(i,j) − Δ(i) − Δ(j), where Δ is the increase in validation
+  cross-entropy. Candidate edges: Pearson correlation and Ledoit-Wolf partial correlation of pooled activations,
+  correlation of whole spatial maps, and co-drive (Pearson correlation times the cosine of the two filters' exact
+  contributions to the next layer). Selection: the candidate with the highest Spearman agreement with I, averaged
+  over the three layers on seed 42, is chosen; seeds 43 and 44 confirm it. Baselines: cosine similarity of the
+  filter kernels, and the importance product Δ(i)·Δ(j). (B) On each of seeds 43 and 44, in at least two of the three
+  layers, the chosen edge's Spearman agreement with I is at least 0.3 and higher than both baselines. (R) The chosen
+  edge's split-half reliability (even- versus odd-indexed validation images) is at least 0.8 in every layer of every
+  network. GO if B and R hold: connectivity then drives redundancy-aware selection in the capacity pilot (e2). NO-GO
+  otherwise: connectivity is closed as a selection signal for this project and stays an analysis tool, and W3 uses
+  Taylor importance with adaptive capacity. Exploratory only: lesions with fixed weights (conv3 to conv6), activity
+  flow, and the edges' reliability other than the chosen one.
+criterion: pre_registered  # pre_registered if written before results exist, otherwise post_hoc
+code: [eafc/edges.py, eafc/lesion.py, eafc/validate.py, experiments/e1b_validate.py, experiments/e1b_analyse.py,
+       experiments/run_e1b.sh]

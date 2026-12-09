@@ -1,6 +1,33 @@
 <!-- Lab log for study `e1-validation`. Newest entry first.
      Add an entry with `record.py log e1-validation`; the format is in standards/RECORDS.md. -->
 
+# 2026-12-08 — NO-GO: reliable and predictive of activity, but not of lesions
+Study: e1-validation · Author: Dewmina Wijekoon · Host: server, laptop · Commit: 529a9b2 (afcprune 9499772) · Runs: 20261208-2212-server-e1
+
+## Run
+| What | Command or run id | Result |
+|---|---|---|
+| e1 on the three clean Conv2Net networks (RTX 2080) | `record.py run e1-validation --tag e1 --outputs-dir ~/eafc_outputs/e1 -- experiments/run_e1.sh` → 20261208-2212-server-e1 | exit 0, 9.2 min; `verdict.json` go = false |
+| Harvest | `record.py harvest --from yutharsan@…:/home/yutharsan/np_outputs` | run.yaml, results.csv ×3, verdict.json |
+| Summary tables (laptop) | from the three results.csv, plus lesions.npz copied from the server (not committed) | `results/e1_checks.csv`, `results/conv1_lesion_sizes.csv` |
+
+## Findings
+- Selection on seed 42: partial correlation (lesion agreement 0.18) beat spatial-map correlation (0.08).
+- A passes. Partial-correlation activity flow: conv1 0.98, conv2 0.94–0.96. Pearson: 0.84–0.86 and 0.76–0.80.
+- R passes. Partial-correlation reliability is 0.99 on conv1 and 0.97 on conv2. The smoke test's low value came from its 100-image halves.
+- B fails. The chosen edge scores 0.057 (seed 43) and 0.135 (seed 44) against a pass mark of 0.3. Pearson scores 0.182 and 0.160; kernel cosine −0.013 and −0.007.
+- Exploratory:
+  - The untrained network scores higher on A (0.995 and 0.990) and on R, so A and R reflect the inputs and the architecture, not learning.
+  - With compensation, the median single-filter cost is 0.003 nats and pair interactions are about 0.0002 nats. Conv1 is highly redundant: 133–151 of 496 pairs correlate above 0.5.
+  - With fixed weights, every edge agrees with the interactions at about zero.
+  - On conv2 with fixed weights, partial correlation agrees at 0.09 on all three seeds.
+  - In compensated mode, pairs in the same partial-correlation module interact 2–3× more than pairs in different modules, though the absolute values are tiny.
+- Study closed negative; FINDINGS.md written.
+
+## Next
+- [ ] The owner confirms the verdict and the consequence agreed in advance: W3 uses Taylor importance with adaptive capacity, and eAFC becomes an analysis tool.
+- [ ] Any follow-up (a deeper layer, larger set removals) is a new pre-registered study, not a re-scoring of this one.
+
 # 2026-12-08 — Study set up; success criterion approved before any result exists
 Study: e1-validation · Author: Dewmina Wijekoon · Host: laptop · Commit: none yet (afcprune at 9499772) · Runs: none
 

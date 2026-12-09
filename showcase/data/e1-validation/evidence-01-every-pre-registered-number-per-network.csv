@@ -1,0 +1,55 @@
+check,layer,edge,network,value
+R reliability (split-half),conv1,partial correlation (eAFC),seed 42,0.991
+A activity flow (held-out r),conv1,Pearson correlation (plain FC),seed 42,0.845
+A activity flow (held-out r),conv1,partial correlation (eAFC),seed 42,0.981
+R reliability (split-half),conv2,partial correlation (eAFC),seed 42,0.971
+A activity flow (held-out r),conv2,Pearson correlation (plain FC),seed 42,0.773
+A activity flow (held-out r),conv2,partial correlation (eAFC),seed 42,0.954
+"Lesion agreement, fixed weights (Spearman, exploratory)",conv2,partial correlation (eAFC),seed 42,0.092
+"Lesion agreement, fixed weights (Spearman, exploratory)",conv2,Pearson correlation (plain FC),seed 42,-0.033
+"Lesion agreement, fixed weights (Spearman, exploratory)",conv1,partial correlation (eAFC),seed 42,-0.005
+"Lesion agreement, fixed weights (Spearman, exploratory)",conv1,Pearson correlation (plain FC),seed 42,0.038
+"B lesion agreement, compensated (Spearman)",conv1,partial correlation (eAFC),seed 42,0.182
+"B lesion agreement, compensated (Spearman)",conv1,spatial-map correlation (eAFC),seed 42,0.076
+"B lesion agreement, compensated (Spearman)",conv1,Pearson correlation (plain FC),seed 42,0.189
+"B lesion agreement, compensated (Spearman)",conv1,kernel cosine (weights),seed 42,0.019
+"A activity flow, untrained network (held-out r)",conv1,Pearson correlation (plain FC),seed 42,0.888
+"A activity flow, untrained network (held-out r)",conv1,partial correlation (eAFC),seed 42,0.995
+"A activity flow, untrained network (held-out r)",conv2,Pearson correlation (plain FC),seed 42,0.872
+"A activity flow, untrained network (held-out r)",conv2,partial correlation (eAFC),seed 42,0.99
+R reliability (split-half),conv1,partial correlation (eAFC),seed 43,0.99
+A activity flow (held-out r),conv1,Pearson correlation (plain FC),seed 43,0.84
+A activity flow (held-out r),conv1,partial correlation (eAFC),seed 43,0.981
+R reliability (split-half),conv2,partial correlation (eAFC),seed 43,0.972
+A activity flow (held-out r),conv2,Pearson correlation (plain FC),seed 43,0.76
+A activity flow (held-out r),conv2,partial correlation (eAFC),seed 43,0.939
+"Lesion agreement, fixed weights (Spearman, exploratory)",conv2,partial correlation (eAFC),seed 43,0.089
+"Lesion agreement, fixed weights (Spearman, exploratory)",conv2,Pearson correlation (plain FC),seed 43,-0.004
+"Lesion agreement, fixed weights (Spearman, exploratory)",conv1,partial correlation (eAFC),seed 43,0.029
+"Lesion agreement, fixed weights (Spearman, exploratory)",conv1,Pearson correlation (plain FC),seed 43,-0.004
+"B lesion agreement, compensated (Spearman)",conv1,partial correlation (eAFC),seed 43,0.057
+"B lesion agreement, compensated (Spearman)",conv1,spatial-map correlation (eAFC),seed 43,0.069
+"B lesion agreement, compensated (Spearman)",conv1,Pearson correlation (plain FC),seed 43,0.182
+"B lesion agreement, compensated (Spearman)",conv1,kernel cosine (weights),seed 43,-0.013
+"A activity flow, untrained network (held-out r)",conv1,Pearson correlation (plain FC),seed 43,0.888
+"A activity flow, untrained network (held-out r)",conv1,partial correlation (eAFC),seed 43,0.995
+"A activity flow, untrained network (held-out r)",conv2,Pearson correlation (plain FC),seed 43,0.872
+"A activity flow, untrained network (held-out r)",conv2,partial correlation (eAFC),seed 43,0.99
+R reliability (split-half),conv1,partial correlation (eAFC),seed 44,0.986
+A activity flow (held-out r),conv1,Pearson correlation (plain FC),seed 44,0.859
+A activity flow (held-out r),conv1,partial correlation (eAFC),seed 44,0.985
+R reliability (split-half),conv2,partial correlation (eAFC),seed 44,0.971
+A activity flow (held-out r),conv2,Pearson correlation (plain FC),seed 44,0.798
+A activity flow (held-out r),conv2,partial correlation (eAFC),seed 44,0.957
+"Lesion agreement, fixed weights (Spearman, exploratory)",conv2,partial correlation (eAFC),seed 44,0.09
+"Lesion agreement, fixed weights (Spearman, exploratory)",conv2,Pearson correlation (plain FC),seed 44,-0.001
+"Lesion agreement, fixed weights (Spearman, exploratory)",conv1,partial correlation (eAFC),seed 44,0.091
+"Lesion agreement, fixed weights (Spearman, exploratory)",conv1,Pearson correlation (plain FC),seed 44,-0.04
+"B lesion agreement, compensated (Spearman)",conv1,partial correlation (eAFC),seed 44,0.135
+"B lesion agreement, compensated (Spearman)",conv1,spatial-map correlation (eAFC),seed 44,0.019
+"B lesion agreement, compensated (Spearman)",conv1,Pearson correlation (plain FC),seed 44,0.16
+"B lesion agreement, compensated (Spearman)",conv1,kernel cosine (weights),seed 44,-0.007
+"A activity flow, untrained network (held-out r)",conv1,Pearson correlation (plain FC),seed 44,0.888
+"A activity flow, untrained network (held-out r)",conv1,partial correlation (eAFC),seed 44,0.995
+"A activity flow, untrained network (held-out r)",conv2,Pearson correlation (plain FC),seed 44,0.872
+"A activity flow, untrained network (held-out r)",conv2,partial correlation (eAFC),seed 44,0.99

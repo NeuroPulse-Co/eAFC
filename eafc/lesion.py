@@ -75,12 +75,21 @@ def lesion_loss(model, conv, removed, val, mode="fixed", train=None, n_batches=8
     if mode == "fixed":
         return val_loss(surgery.masked(model, keep), val)
     if mode == "compensated":
-        if dict((c, n) for c, _, n in model.CONV_SEQ)[conv] is None:
-            raise ValueError("compensated lesions need a next conv; use head_lesions for the last conv")
+        link = [t for t in model.CONV_SEQ if t[0] == conv][0]
+        if link[2] is None:
+            raise ValueError("compensated lesions need a next conv; use fixed mode for the last conv")
         pruned = surgery.prune(model, keep).eval()
+        # Refit only the conv right after the lesioned layer: every other layer is untouched, so ls_compensate
+        # (which walks CONV_SEQ) is given a one-link sequence on this copy. For Conv2Net this is identical.
+        pruned.CONV_SEQ = [link]
         recovery.ls_compensate(model, pruned, keep, train, n_batches)
         return val_loss(pruned, val)
     raise ValueError(mode)
+
+
+def head_is_linear_after_last_conv(model):
+    """True when the last conv feeds the output layer directly (Conv2Net), so head_lesions is exact."""
+    return list(model.FC_LAYERS) == [model.FC_AFTER_CONV]
 
 
 def forward_lesions(model, conv, val, mode="fixed", train=None, n_batches=8, log=lambda *_: None):

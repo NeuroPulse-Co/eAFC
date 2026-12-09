@@ -1,5 +1,19 @@
 repo: eAFC
-generated_by: record.py 1.0.0
-workstreams: []
-studies: []
-posts: []
+generated_by: record.py 1.1.0
+workstreams:
+- W6
+studies:
+- id: e1-validation
+  title: Is effective AFC a trustworthy map of a network?
+  workstream: W6
+  status: closed-negative
+  summary: 'Before we let our own connectivity measure, effective artificial functional connectivity (eAFC),
+    decide anything, we test it the way neuroscience tests a brain connectivity map: does it predict held-out
+    activity, does it give the same answer on different images, and does it predict which pairs of filters
+    can cover for each other when we remove them?'
+  page: studies/e1-validation.md
+posts:
+- file: posts/2026-12-08-e1-validation.md
+  title: Is effective AFC a trustworthy map of a network?
+  date: '2026-12-08'
+  draft: true

@@ -3,7 +3,7 @@
 id: e1-validation
 title: "Is effective AFC a trustworthy map of a network?"
 workstream: W6
-status: planned            # planned | running | closed-positive | closed-negative | closed-inconclusive | abandoned
+status: closed-negative          # planned | running | closed-positive | closed-negative | closed-inconclusive | abandoned
 owner: [Dewmina Wijekoon]
 started: 2026-12-08
 summary: >-
@@ -39,9 +39,60 @@ success_criterion: >-
 criterion: pre_registered  # pre_registered if written before results exist, otherwise post_hoc
 code: [eafc/edges.py, eafc/lesion.py, eafc/validate.py, experiments/e1_validate.py, experiments/e1_analyse.py,
        experiments/run_e1.sh]
-# Filled when the study closes:
-# closed: YYYY-MM-DD
-# verdict: >-
-#   What we concluded, in two or three sentences.
-# key_results:
-#   - {label: "...", value: 0.0, unit: "...", split: val, n_seeds: 3}
+closed: 2026-12-08
+verdict: >-
+  NO-GO. eAFC's within-layer edges are reliable (split-half 0.97 to 0.99) and predict held-out activity better than
+  plain Pearson connectivity (0.94 to 0.98 against 0.76 to 0.86), so checks A and R pass. But they fail the lesion
+  test that matters: partial correlation, chosen on seed 42, agrees with the pair-lesion interactions at only 0.06
+  and 0.14 on the confirmation seeds (pass mark 0.3), below plain Pearson correlation (0.18 and 0.16). As
+  pre-registered, eAFC stays an analysis tool and does not drive the continual learning method. An untrained
+  network passes A and R even more easily, so those two checks reflect the images and architecture, not learning.
+key_results:
+  - label: "B: lesion agreement of the chosen eAFC edge (partial correlation), mean of seeds 43 and 44"
+    value: 0.096
+    unit: "Spearman correlation"
+    split: val
+    n_seeds: 2
+    compare: {label: "pass mark", value: 0.3}
+  - label: "B: lesion agreement of plain Pearson correlation, mean of seeds 43 and 44"
+    value: 0.171
+    unit: "Spearman correlation"
+    split: val
+    n_seeds: 2
+    compare: {label: "pass mark", value: 0.3}
+  - label: "A: activity flow, partial correlation, conv2, mean of 3 seeds"
+    value: 0.950
+    unit: "held-out correlation"
+    split: val
+    n_seeds: 3
+    compare: {label: "untrained network", value: 0.990}
+  - label: "R: split-half reliability of partial correlation, conv1, mean of 3 seeds"
+    value: 0.989
+    unit: "correlation"
+    split: val
+    n_seeds: 3
+    compare: {label: "pass mark", value: 0.8}
+evidence:
+  - type: table
+    source: results/e1_checks.csv
+    columns: {check: Check, layer: Layer, edge: Edge, network: Network, value: Value}
+    split: val
+    title: "Every pre-registered number, per network"
+    caption: >-
+      Look at the rows for check B. The pass mark was a Spearman correlation of 0.3 on seeds 43 and 44. The chosen
+      eAFC edge reaches 0.06 and 0.14, and plain Pearson correlation does better than it on every seed. Then compare
+      the untrained-network rows with the trained ones: an untrained network predicts its own activity even
+      better, so passing check A says nothing about what the network learned.
+  - type: table
+    source: results/conv1_lesion_sizes.csv
+    columns: {network: Network, mode: "Next layer", single_median: "Median single cost (nats)",
+              pair_median: "Median pair cost (nats)", I_median: "Median pair interaction (nats)",
+              I_mean_top10_pearson: "Interaction, 10 most correlated pairs", I_mean_all: "Interaction, all pairs",
+              pairs_r_over_0_5: "Pairs with r > 0.5"}
+    split: val
+    title: "How much removing conv1 filters actually costs (exploratory)"
+    caption: >-
+      Validation cross-entropy changes, in nats, for removing one or two of conv1's 32 filters. Once conv2 is refit
+      by least squares, the typical single removal costs 0.003 nats against 0.1 to 0.15 without the refit, and
+      pair interactions are about 0.0002. Conv1 is so redundant that almost any filter can be rebuilt from the
+      others, which leaves little for any edge to rank.

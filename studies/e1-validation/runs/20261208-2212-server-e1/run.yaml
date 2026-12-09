@@ -1,0 +1,18 @@
+id: 20261208-2212-server-e1
+study: e1-validation
+author: Dewmina Wijekoon
+host: server
+started: '2026-12-08T22:12:34+05:30'
+finished: '2026-12-08T22:21:45+05:30'
+exit_code: 0
+commit: 529a9b2
+branch: master
+dirty: false
+command: experiments/run_e1.sh
+cwd: /home/yutharsan/NeuroPulseCo/eAFC
+seed: null
+backfilled: false
+outputs_dir: /home/yutharsan/eafc_outputs/e1
+gpu: NVIDIA GeForce RTX 2080
+python: 3.10.12
+duration_min: 9.18

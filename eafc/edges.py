@@ -200,6 +200,18 @@ def map_corr(mom, tol=1e-12):
     return R
 
 
+def codrive(R, ec):
+    """
+    (C, C) co-drive: R_ij · cos(EC_i, EC_j), where EC_i is filter i's row of exact contributions to the next
+    layer (contribution()). High when two filters fire together AND push the next layer the same way, the
+    combination of functional and effective connectivity that eAFC is built on. Diagonal 0.
+    """
+    e = ec / (np.linalg.norm(ec, axis=1, keepdims=True) + 1e-12)
+    D = R * (e @ e.T)
+    np.fill_diagonal(D, 0.0)
+    return D
+
+
 def kernel_cosine(weight):
     """(C_out, C_out) cosine similarity of a conv layer's flattened filter kernels; diagonal 0."""
     w = weight.detach().reshape(weight.shape[0], -1).double().cpu().numpy()

@@ -17,8 +17,8 @@ continual learning. Project site: https://neuropulse-co.github.io · Organisatio
 
 | Study | Question | Status | Owner |
 |---|---|---|---|
-| [`e1-validation`](studies/e1-validation/) | Is eAFC a trustworthy map: does it predict held-out activity, and which filter pairs can cover for each other? | planned | Dewmina Wijekoon |
-| `e2-capacity-pilot` (only if e1 passes) | Does eAFC give each task the same accuracy with less of the network? | not started | — |
+| [`e1-validation`](studies/e1-validation/) | Is eAFC a trustworthy map: does it predict held-out activity, and which filter pairs can cover for each other? | closed-negative | Dewmina Wijekoon |
+| `e2-capacity-pilot` | Does eAFC give each task the same accuracy with less of the network? | not started (e1 was NO-GO) | — |
 
 ## Package
 
