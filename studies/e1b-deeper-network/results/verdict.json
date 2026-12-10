@@ -1,0 +1,116 @@
+{
+ "select_network": "clean_s42",
+ "confirm_networks": [
+  "clean_s43",
+  "clean_s44"
+ ],
+ "layers": [
+  "conv3",
+  "conv4",
+  "conv5"
+ ],
+ "chosen_edge": "partial",
+ "selection_mean_agreement": {
+  "pearson": 0.05607930833934094,
+  "partial": 0.05641712784211536,
+  "map_corr": 0.0446648240075303,
+  "codrive": 0.03845680092259587
+ },
+ "B_lesions": {
+  "passed": false,
+  "threshold": 0.3,
+  "layers_needed": 2,
+  "values": {
+   "clean_s42": {
+    "conv3": {
+     "chosen": 0.08822976020146842,
+     "kernel": 0.03968849266640621,
+     "importance": 0.015521313840040149
+    },
+    "conv4": {
+     "chosen": 0.04338740462654931,
+     "kernel": 0.040877899721679205,
+     "importance": -0.008570228796690964
+    },
+    "conv5": {
+     "chosen": 0.03763421869832836,
+     "kernel": 0.03042480011714929,
+     "importance": 0.006641483629820041
+    }
+   },
+   "clean_s43": {
+    "conv3": {
+     "chosen": 0.07597931027129613,
+     "kernel": 0.08443533492432367,
+     "importance": 0.03600568803361197
+    },
+    "conv4": {
+     "chosen": 0.03679096344664819,
+     "kernel": 0.010071260936886985,
+     "importance": 0.023108282423458266
+    },
+    "conv5": {
+     "chosen": 0.044767614915522495,
+     "kernel": 0.05438273333189529,
+     "importance": 0.0047835124818917385
+    }
+   },
+   "clean_s44": {
+    "conv3": {
+     "chosen": 0.11568830543593445,
+     "kernel": 0.0836361402496832,
+     "importance": 0.018104488018685083
+    },
+    "conv4": {
+     "chosen": 0.10694045080949936,
+     "kernel": 0.06253209089863655,
+     "importance": -0.01416201241356774
+    },
+    "conv5": {
+     "chosen": 0.02971848481044393,
+     "kernel": 0.020916173134238544,
+     "importance": 0.0017970470432435318
+    }
+   }
+  },
+  "layer_pass": {
+   "clean_s42": {
+    "conv3": false,
+    "conv4": false,
+    "conv5": false
+   },
+   "clean_s43": {
+    "conv3": false,
+    "conv4": false,
+    "conv5": false
+   },
+   "clean_s44": {
+    "conv3": false,
+    "conv4": false,
+    "conv5": false
+   }
+  }
+ },
+ "R_reliability": {
+  "passed": true,
+  "threshold": 0.8,
+  "values": {
+   "clean_s42": {
+    "conv3": 0.965402635094045,
+    "conv4": 0.9619480762837666,
+    "conv5": 0.8998835146950613
+   },
+   "clean_s43": {
+    "conv3": 0.9646128992996226,
+    "conv4": 0.9659088969267398,
+    "conv5": 0.9061935636413104
+   },
+   "clean_s44": {
+    "conv3": 0.9675641050578426,
+    "conv4": 0.9635942969187898,
+    "conv5": 0.9094018649515359
+   }
+  }
+ },
+ "go": false
+}

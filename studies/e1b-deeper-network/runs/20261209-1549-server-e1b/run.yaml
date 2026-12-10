@@ -1,0 +1,18 @@
+id: 20261209-1549-server-e1b
+study: e1b-deeper-network
+author: Dewmina Wijekoon
+host: server
+started: '2026-12-09T15:49:41+05:30'
+finished: '2026-12-10T14:18:02+05:30'
+exit_code: 0
+commit: 98fb60d
+branch: master
+dirty: false
+command: experiments/run_e1b.sh
+cwd: /home/yutharsan/NeuroPulseCo/eAFC
+seed: null
+backfilled: false
+outputs_dir: /home/yutharsan/eafc_outputs/e1b
+gpu: NVIDIA GeForce RTX 2080
+python: 3.10.12
+duration_min: 1348.35

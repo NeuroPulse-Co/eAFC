@@ -3,7 +3,7 @@
 id: e1b-deeper-network
 title: "Does connectivity predict redundancy in a deeper network?"
 workstream: W6
-status: planned            # planned | running | closed-positive | closed-negative | closed-inconclusive | abandoned
+status: closed-negative    # planned | running | closed-positive | closed-negative | closed-inconclusive | abandoned
 owner: [Dewmina Wijekoon]
 started: 2026-12-08
 summary: >-
@@ -40,3 +40,49 @@ success_criterion: >-
 criterion: pre_registered  # pre_registered if written before results exist, otherwise post_hoc
 code: [eafc/edges.py, eafc/lesion.py, eafc/validate.py, experiments/e1b_validate.py, experiments/e1b_analyse.py,
        experiments/run_e1b.sh]
+closed: 2026-12-10
+verdict: >-
+  NO-GO. In the deeper layers of Conv6Net, no connectivity edge predicts which pairs of filters can cover for each
+  other. Partial correlation was chosen on seed 42, essentially tied with plain Pearson correlation (0.056 against
+  0.056). On the confirmation seeds it agrees with the compensated pair-lesion interactions at 0.03 to 0.12
+  (mean 0.07) across the six network-layer cells, against a pass mark of 0.3 in at least two layers per seed. No
+  layer passes. The edges are reliable (split-half 0.90 to 0.97), so check R passes, but reliability without lesion
+  agreement is the same pattern as e1. As pre-registered, connectivity is closed as a selection signal for this
+  project and stays an analysis tool; study e2 does not start, and W3 uses Taylor importance with adaptive capacity.
+key_results:
+  - label: "B: lesion agreement of the chosen edge (partial correlation), compensated, mean over conv3-conv5 of seeds 43 and 44"
+    value: 0.068
+    unit: "Spearman correlation"
+    split: val
+    n_seeds: 2
+    compare: {label: "pass mark", value: 0.3}
+  - label: "B: best single network-layer cell for the chosen edge, compensated, seeds 43 and 44"
+    value: 0.116
+    unit: "Spearman correlation"
+    split: val
+    n_seeds: 2
+    compare: {label: "pass mark", value: 0.3}
+  - label: "Median cost of removing one filter once the next layer is refit, conv3-conv5, 3 seeds (exploratory)"
+    value: 0.0011
+    unit: "nats"
+    split: val
+    n_seeds: 3
+    compare: {label: "without refit", value: 0.0133}
+  - label: "R: split-half reliability of partial correlation, lowest cell (conv5), 3 seeds"
+    value: 0.900
+    unit: "correlation"
+    split: val
+    n_seeds: 3
+    compare: {label: "pass mark", value: 0.8}
+evidence:
+  - type: table
+    source: results/e1b_results.csv
+    filter: {check: lesion_agreement}
+    columns: {network: Network, layer: Layer, method: Edge, mode: "Next layer", value: "Spearman with I"}
+    split: val
+    title: "Lesion agreement of every edge and baseline, per network and layer"
+    caption: >-
+      Look at the compensated rows for seeds 43 and 44. The pass mark was 0.3 in at least two of the three layers
+      per seed, and no edge comes close: the best cell is 0.13. With the next layer frozen (fixed rows), the edges
+      agree somewhat better (partial correlation about 0.16), but that mode was exploratory and is still far below
+      the pass mark.
