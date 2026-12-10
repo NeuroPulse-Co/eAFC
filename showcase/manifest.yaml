@@ -12,8 +12,21 @@ studies:
     activity, does it give the same answer on different images, and does it predict which pairs of filters
     can cover for each other when we remove them?'
   page: studies/e1-validation.md
+- id: e1b-deeper-network
+  title: Does connectivity predict redundancy in a deeper network?
+  workstream: W6
+  status: closed-negative
+  summary: Our first test of effective AFC (study e1-validation) failed on a small two-layer network,
+    where the first layer was so redundant that removing filters cost almost nothing. We repeat the decisive
+    lesion test on the deeper layers of a six-layer network, where filters are more specialised, before
+    we give up on connectivity as a guide for what a network can lose.
+  page: studies/e1b-deeper-network.md
 posts:
 - file: posts/2026-12-08-e1-validation.md
   title: Is effective AFC a trustworthy map of a network?
   date: '2026-12-08'
+  draft: true
+- file: posts/2026-12-10-e1b-deeper-network.md
+  title: Does connectivity predict redundancy in a deeper network?
+  date: '2026-12-10'
   draft: true
